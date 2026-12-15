@@ -14,11 +14,11 @@ def get_login_page(driver):
         driver.get("https://discord.com/login")
 
     except:
-        print("Couldn't go to the discord login page: https://discord.login/ .")
+        print("Could not go to the discord login page: https://discord.login/ .")
 
 def is_url_at_me(driver):
     try:
         WebDriverWait(driver=driver, timeout=10).until(expected_conditions.url_to_be("https://discord.com/channels/@me"))
 
     except:
-        print("Isn't on the https://discord.com/channels/@me page.")
+        print("Is not on the https://discord.com/channels/@me page.")

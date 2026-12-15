@@ -38,12 +38,12 @@ def delete_messages(driver, actions) -> None:
 
 
             except:
-                print(f"Isn't on the https://discord.com/channels/{inputs.guild_ID} page.")
+                print(f"Is not on the https://discord.com/channels/{inputs.guild_ID} page.")
 
                 button_next = WebDriverWait(driver=driver, timeout=5).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, '[rel="next"]')))
-                print("Found button_next.")
+                # print("Found button_next.")
                 button_prev = WebDriverWait(driver=driver, timeout=5).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, '[rel="prev"]')))
-                print("Found button_prev.")
+                # print("Found button_prev.")
 
                 button_next.click()
                 time.sleep(0.5)
@@ -94,7 +94,7 @@ def delete_messages(driver, actions) -> None:
                 button_next = WebDriverWait(driver=driver, timeout=10).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, '[rel="next"]')))
 
                 if button_next.get_attribute("disabled"):
-                    print("All messages are deleted. -> thank you for using it!")
+                    print("All messages has been deleted. -> thank you for using it!")
                     
                     return
 
@@ -108,6 +108,6 @@ def delete_messages(driver, actions) -> None:
             button_next = WebDriverWait(driver=driver, timeout=10).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, '[rel="next"]')))
 
         except:
-            print("All messages are deleted. But one more is recommended! -> thank you for using it!")
+            print("All messages has been deleted. But one more is recommended / check if all messages has been deleted! -> thank you for using it!")
 
             return

@@ -9,6 +9,6 @@
 import sys
 
 def stop() -> None:
-    print("Program was stopped. Maybe it was on purpose OR A CRITICAL ERROR OCCURRED!")
+    print("Program has been stopped. Maybe it was on purpose OR A CRITICAL ERROR OCCURRED!")
     
     sys.exit(0)

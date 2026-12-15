@@ -32,3 +32,27 @@ def get_display_name() -> str:
     display_name = input("What is your display name?: ")
 
     return display_name
+
+def get_authentication_code() -> str:
+    authentication_code = input("Discord required an authentication code. What is the authentication code?: ")
+
+    authentication_code_lenght = len(authentication_code)
+
+    if authentication_code_lenght < 6 or authentication_code_lenght > 6:
+        print("The authentication code must be 6 digits long.")
+
+        get_authentication_code()
+
+        return
+
+    elif not authentication_code.isdigit():
+        print("The authentication code can only contain digits.")
+
+        get_authentication_code()
+
+        return
+
+    else:
+        pass
+    
+    return authentication_code

@@ -1,5 +1,9 @@
 # CHANGELOG - DelConvo
 
+# v1.2
+- Added auth.py. Updated main.py, inputs.py, stop.py, driver.py, guild.py, login.py, url.py and CHANGELOG.md.
+- The authentication code request is now supported at login.
+
 # v1.1
 - Added cryptosave/ (secret.py, test.py), assets/ (ascii.py), data.py, listener.py, cmd.py and CHANGELOG.md. Updated main.py.
 - In this version, you can save your data encrypted in a file (*in the cryptosave/ folder*).

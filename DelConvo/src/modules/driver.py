@@ -31,7 +31,7 @@ def create_driver() -> WebDriver | None:
         return driver, actions
 
     except:
-        print("Couldn't create a driver. Maybe you don't have Chrome. Official Chrome download website: https://www.google.com/chrome/ .")
+        print("Could not create a driver. Maybe you don't have Chrome. Official Chrome download website: https://www.google.com/chrome/ .")
 
 def get_driver() -> WebDriver | None:
     try:

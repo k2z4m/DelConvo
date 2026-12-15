@@ -1,5 +1,5 @@
 # DelConvo
-![DelConvo](https://img.shields.io/badge/DelConvo-v1.1-blue) ![Release Date](https://img.shields.io/badge/release%20date-11.2026-yellow) ![License](https://img.shields.io/badge/license-AGPLv3-lightgrey)
+![DelConvo](https://img.shields.io/badge/DelConvo-v1.2-blue) ![Release Date](https://img.shields.io/badge/release%20date-11.2026-yellow) ![License](https://img.shields.io/badge/license-AGPLv3-lightgrey)
 
 ---
 
@@ -17,10 +17,15 @@
 - Deletes messages from a specific server.
 
 ### How to use it?
-- Run the run file or use the ready to use EXE.
+- Run the run file or use the ready-to-use EXE.
 
 ### Ready to use
-- You can find a ready to use EXE in releases.
+- You can find a ready-to-use EXE in releases.
+
+---
+
+### COMMON ISSUES
+- If Windows blocks the ready-to-use EXE, disable Smart App Control. Once you are done, activate Smart App Control again.
 
 ---
 
@@ -32,7 +37,6 @@
 
 ---
 ### Also important to know about version 1.0 and 1.1!
-- This version (Version 1.0) is the first and only one version. Bugs could be common!
 - Login only works if you don't get any CAPTCHA or authentication code.
 
 ---

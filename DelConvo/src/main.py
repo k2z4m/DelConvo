@@ -17,6 +17,7 @@ import modules.data as data
 import modules.messages as messages
 import modules.cryptosave.secret as secret
 import assets.ascii as ascii
+import modules.auth as auth
 
 import modules.cmd as cmd
 
@@ -42,7 +43,7 @@ def main() -> None:
         driver, actions = d.create_driver()
 
         if not driver:
-            print("Driver couldn't be created!")
+            print("Driver could not be created!")
 
             stop()
 
@@ -165,6 +166,29 @@ def main() -> None:
 
         login.get_login(driver)
 
+        is_auth_request = auth.check_required_auth(driver)
+
+        if is_auth_request: # Tries only two times.
+            auth_code = inputs.get_authentication_code()
+
+            auth.send_auth_code(driver, auth_code)
+
+            is_auth_logged = auth.get_auth_login(driver)
+
+            if not is_auth_logged:
+                auth_code = inputs.get_authentication_code()
+
+                auth.send_auth_code(driver, auth_code)
+
+                is_auth_logged = auth.send_auth_code(driver, auth_code)
+
+                if not is_auth_logged:
+                    print("Could not login due authentication errors.")
+
+                    stop.stop()
+
+            auth.get_auth_login(driver)
+
         url.is_url_at_me(driver)
 
         guild.get_guild(driver, guild_ID)
@@ -191,4 +215,4 @@ def main() -> None:
         d.quit_driver()
 
 if __name__ == "__main__":
-    print("Don't start this pogram with this file. Search for the run file to start this program.")
+    print("Do not start this pogram with this file. Search for the run file to start this program.")

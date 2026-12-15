@@ -17,4 +17,4 @@ def get_guild(driver, guild_ID) -> None:
         guild_element.click()
 
     except:
-        print("Couldn't go to the guild (server). Maybe your guild (server) ID is wrong.")
+        print("Could not go to the guild (server). Maybe your guild (server) ID is wrong.")

@@ -52,4 +52,4 @@ def get_login(driver) -> None:
         login_element.click()
 
     except Exception as e:
-        print("Couldn't login. Maybe your email or password is wrong.")
+        print("Could not login. Maybe your email or password is wrong.")
