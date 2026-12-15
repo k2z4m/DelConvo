@@ -189,7 +189,17 @@ def main() -> None:
 
             auth.get_auth_login(driver)
 
-        url.is_url_at_me(driver)
+        url_at_me = url.is_url_at_me(driver)
+
+        if not url_at_me:
+            url_quest_home = url.is_url_quest_home(driver)
+
+        if not url_quest_home:
+            print("Could not go to the homepage.")
+
+            d.quit_driver()
+
+            stop.stop()
 
         guild.get_guild(driver, guild_ID)
 

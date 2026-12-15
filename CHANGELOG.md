@@ -1,5 +1,11 @@
 # CHANGELOG - DelConvo
 
+# v1.2.1
+- Updated url.py, main.py, stop.py, package.json, README.md, ascii.py and CHANGELOG.md.
+- Fixed a problem where the homepage URL was https://discord.com/quest-home instead of https://discord.com/channels/@me.
+- Stop module now quits the driver at critical errors.
+- Automatically updates the version in ascii.py.
+
 # v1.2
 - Added auth.py. Updated main.py, inputs.py, stop.py, driver.py, guild.py, login.py, url.py and CHANGELOG.md.
 - The authentication code request is now supported at login.

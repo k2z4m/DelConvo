@@ -1,5 +1,5 @@
 # DelConvo
-![DelConvo](https://img.shields.io/badge/DelConvo-v1.2-blue) ![Release Date](https://img.shields.io/badge/release%20date-11.2026-yellow) ![License](https://img.shields.io/badge/license-AGPLv3-lightgrey)
+![DelConvo](https://img.shields.io/badge/DelConvo-black) ![Release Date](https://img.shields.io/badge/release%20date-11.2026-yellow) ![License](https://img.shields.io/badge/license-AGPLv3-lightgrey)
 
 ---
 
