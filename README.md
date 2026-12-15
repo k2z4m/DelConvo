@@ -1,5 +1,5 @@
 # DelConvo
-![DelConvo](https://img.shields.io/badge/DelConvo-v1.0-blue) ![Release Date](https://img.shields.io/badge/release%20date-11.2026-yellow) ![License](https://img.shields.io/badge/license-AGPLv3-lightgrey)
+![DelConvo](https://img.shields.io/badge/DelConvo-v1.1-blue) ![Release Date](https://img.shields.io/badge/release%20date-11.2026-yellow) ![License](https://img.shields.io/badge/license-AGPLv3-lightgrey)
 
 ---
 
@@ -31,7 +31,7 @@
 - Yes, I will update it so long until everything is perfect or I don't will have time anymore.
 
 ---
-### Also important to know about version 1.0!
+### Also important to know about version 1.0 and 1.1!
 - This version (Version 1.0) is the first and only one version. Bugs could be common!
 - Login only works if you don't get any CAPTCHA or authentication code.
 

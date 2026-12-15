@@ -13,14 +13,32 @@ import modules.login as login
 import modules.guild as guild
 import modules.combobox as combobox
 import modules.filter as filter
+import modules.data as data
 import modules.messages as messages
+import modules.cryptosave.secret as secret
+import assets.ascii as ascii
 
-from modules.stop import stop
+import modules.cmd as cmd
+
+import modules.stop as stop
 
 from time import sleep
+from json import loads
+from random import randint
+
+import threading
 
 def main() -> None:
     try:
+        cmd.maximize_window()
+        
+        print("\n")
+
+        email = None
+        password = None
+        guild_ID = None
+        display_name = None
+
         driver, actions = d.create_driver()
 
         if not driver:
@@ -30,12 +48,116 @@ def main() -> None:
 
             return
 
-        email = inputs.get_email()
-        password = inputs.get_password()
-        guild_ID = inputs.get_guild_ID()
-        display_name = inputs.get_display_name()
-        
+        file_size = secret.get_file_enc_size()
+
         url.get_login_page(driver)
+
+        t = threading.Thread(target=data.listen, daemon=True, name="data.listen()")
+
+        t.start()
+
+        random_int = randint(1, 3)
+        
+        if random_int == 1:
+            ascii.ascii1()
+
+        elif random_int == 2:
+            ascii.ascii2()
+
+        elif random_int == 3:
+            ascii.ascii3()
+
+        print("\nType !help for help.\n")
+
+        if file_size == 0:
+            email = inputs.get_email()
+
+            password = inputs.get_password()
+
+            guild_ID = inputs.get_guild_ID()
+
+            display_name = inputs.get_display_name()
+
+            should_save = data.should_save()
+
+            if should_save:
+                data.save_data_with_encryption(email, password, guild_ID, display_name)
+
+            else:
+                print("Your data will not be saved.")
+
+        elif file_size > 0:
+            char = input("Do you want to use your encrypted data to log in? (Y/n): ").lower()
+
+            if char == "y":
+                data_json_in_bytes = data.get_data_decrypted()
+
+                data_json = loads(data_json_in_bytes)
+
+                email = data_json["email"]
+                password = data_json["password"]
+                guild_ID = data_json["guild_ID"]
+                display_name = data_json["display_name"]
+
+            elif char == "n":
+                print("Your encrypted data will not be used.")
+
+                email = inputs.get_email()
+
+                password = inputs.get_password()
+
+                guild_ID = inputs.get_guild_ID()
+
+                display_name = inputs.get_display_name()
+
+                should_save = data.should_save()
+
+                if should_save:
+                    data.save_data_with_encryption(email, password, guild_ID, display_name)
+
+                else:
+                    print("Your data will not be saved.")
+
+            else:
+                def retry():
+                    global email, password, guild_ID, display_name
+                    char = input("Type 'Y/y' or 'N/n': ").lower()
+                
+                    if char == 'y':
+                        data_json_in_bytes = data.get_data_decrypted()
+
+                        data_json = loads(data_json_in_bytes)
+
+                        email = data_json["email"]
+                        password = data_json["password"]
+                        guild_ID = data_json["guild_ID"]
+                        display_name = data_json["display_name"]
+                
+                    elif char == 'n':
+                        print("Your encrypted data will not be used.")
+
+                        email = inputs.get_email()
+
+                        password = inputs.get_password()
+
+                        guild_ID = inputs.get_guild_ID()
+
+                        display_name = inputs.get_display_name()
+
+                        should_save = data.should_save()
+
+                        if should_save:
+                            data.save_data_with_encryption(email, password, guild_ID, display_name)
+
+                        else:
+                            print("Your data will not be saved.")
+
+                    else:
+                        retry()
+
+                        return
+
+                retry()
 
         login.send_email(driver, email)
 
