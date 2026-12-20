@@ -6,14 +6,22 @@
 # File: spam.py
 # =========================================================
 
+# This code is only for tests. Basic code, nothing secret.
+
 import pyautogui
+import random
+import string
 import time
 
 time.sleep(10)
 
+characters = string.ascii_lowercase + string.ascii_uppercase + string.digits + string.punctuation
+
+print(characters)
+
 while True:
-    pyautogui.write("Test", 0.1)
+    pyautogui.write("".join(random.choice(characters) for _ in range(10)), 0.1)
 
     pyautogui.press("enter")
 
-    time.sleep(2)
+    time.sleep(0.5)

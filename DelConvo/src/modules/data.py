@@ -21,13 +21,14 @@ def help() -> None:
 
     return
 
-def save_data_with_encryption(email: Any, password: Any, guild_ID: Any, display_name: Any) -> bool:
+def save_data_with_encryption(email: Any, password: Any, conversation_ID: Any, display_name: Any, mode: Any) -> bool:
     try:
         data_json = {
             "email": email,
             "password": password,
-            "guild_ID": guild_ID,
-            "display_name": display_name
+            "conversation_ID": conversation_ID,
+            "display_name": display_name,
+            'mode': mode
         }
 
         data_json_encoded_in_str = json.dumps(data_json)
@@ -61,7 +62,7 @@ def get_data_decrypted() -> dict:
         return {}
 
 def should_save() -> bool:
-    char = input("Do you want to save your email, password, guild (server) ID and your display name? It will be saved locally and strong encrypted in a subfolder in this folder. (Y/n): ").lower()
+    char = input("Do you want to save your email, password, conversation ID, display name and your mode? It will be saved locally and strong encrypted in a subfolder in this folder. (Y/n): ").lower()
 
     if char == 'y':
         return True

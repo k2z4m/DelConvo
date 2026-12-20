@@ -18,3 +18,12 @@ def get_guild(driver, guild_ID) -> None:
 
     except:
         print("Could not go to the guild (server). Maybe your guild (server) ID is wrong.")
+
+def get_dm_or_group_dm(driver, dm_or_goup_dm_ID) -> None:
+    try:
+        guild_element = WebDriverWait(driver=driver, timeout=10).until(expected_conditions.element_to_be_clickable((By.CSS_SELECTOR, f'[data-list-item-id^="private-channels-uid_"][data-list-item-id*="___{dm_or_goup_dm_ID}"]')))
+        
+        guild_element.click()
+
+    except:
+        print("Could not go to the DM (direct message) or group DM (group direct message). Maybe your DM (direct message) or group DM (group direct message) ID is wrong.")

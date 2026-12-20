@@ -6,8 +6,13 @@
 # File: inputs.py
 # =========================================================
 
-guild_ID = None
+conversation_ID = None
 display_name = None
+
+def get_mode() -> str:
+    mode = input("Do you want to delete your messages in a guild (server), DM (direct message) or group DM (group direct message)?: ")
+
+    return mode
 
 def get_email() -> str:
     email = input("What is your email?: ")
@@ -19,12 +24,12 @@ def get_password() -> str:
 
     return password
 
-def get_guild_ID() -> str:
-    global guild_ID
+def get_conversation_ID() -> str:
+    global conversation_ID
 
-    guild_ID = input("What is the guild (server) ID: ")
+    conversation_ID = input("What is the conversation ID: ")
 
-    return guild_ID
+    return conversation_ID
 
 def get_display_name() -> str:
     global display_name

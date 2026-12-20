@@ -3,7 +3,7 @@
 
 ---
 
-### DelConvo - An Automation which deletes your messages in a specific server.
+### DelConvo - An automation which deletes your messages in a specific server, DM or group DM.
 - Created by k2z4m.
 
 ---

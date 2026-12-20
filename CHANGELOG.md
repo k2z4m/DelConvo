@@ -1,5 +1,11 @@
 # CHANGELOG - DelConvo
 
+# v1.3-beta.1
+- Added channel.py and how-to-use.md. Deleted guild.py. Updated inputs.py, ascii.py, main.py, package.json, data.py, messages.py, spam.py, channel.py and README.md.
+- You can now delete messages from a DM channel or group DM channel.
+- Assets changed.
+- Known bugs exist which aren't fixed yet -> Beta version.
+
 # v1.2.1
 - Updated url.py, main.py, stop.py, package.json, README.md, ascii.py and CHANGELOG.md.
 - Fixed a problem where the homepage URL was https://discord.com/quest-home instead of https://discord.com/channels/@me.

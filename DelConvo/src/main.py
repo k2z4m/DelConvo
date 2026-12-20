@@ -10,7 +10,7 @@ import modules.driver as d
 import modules.url as url
 import modules.inputs as inputs
 import modules.login as login
-import modules.guild as guild
+import modules.channel as channel
 import modules.combobox as combobox
 import modules.filter as filter
 import modules.data as data
@@ -25,7 +25,6 @@ import modules.stop as stop
 
 from time import sleep
 from json import loads
-from random import randint
 
 import threading
 
@@ -35,9 +34,10 @@ def main() -> None:
         
         print("\n")
 
+        mode = None
         email = None
         password = None
-        guild_ID = None
+        conversation_ID = None
         display_name = None
 
         driver, actions = d.create_driver()
@@ -57,32 +57,25 @@ def main() -> None:
 
         t.start()
 
-        random_int = randint(1, 3)
-        
-        if random_int == 1:
-            ascii.ascii1()
-
-        elif random_int == 2:
-            ascii.ascii2()
-
-        elif random_int == 3:
-            ascii.ascii3()
+        ascii.ascii()
 
         print("\nType !help for help.\n")
 
         if file_size == 0:
+            mode = inputs.get_mode()
+
             email = inputs.get_email()
 
             password = inputs.get_password()
 
-            guild_ID = inputs.get_guild_ID()
+            conversation_ID = inputs.get_conversation_ID()
 
             display_name = inputs.get_display_name()
 
             should_save = data.should_save()
 
             if should_save:
-                data.save_data_with_encryption(email, password, guild_ID, display_name)
+                data.save_data_with_encryption(email, password, conversation_ID, display_name, mode)
 
             else:
                 print("Your data will not be saved.")
@@ -97,31 +90,35 @@ def main() -> None:
 
                 email = data_json["email"]
                 password = data_json["password"]
-                guild_ID = data_json["guild_ID"]
+                conversation_ID = data_json["conversation_ID"]
                 display_name = data_json["display_name"]
+                mode = data_json["mode"]
 
             elif char == "n":
                 print("Your encrypted data will not be used.")
+
+                mode = inputs.get_mode()
 
                 email = inputs.get_email()
 
                 password = inputs.get_password()
 
-                guild_ID = inputs.get_guild_ID()
+                conversation_ID = inputs.get_conversation_ID()
 
                 display_name = inputs.get_display_name()
 
                 should_save = data.should_save()
 
                 if should_save:
-                    data.save_data_with_encryption(email, password, guild_ID, display_name)
+                    data.save_data_with_encryption(email, password, conversation_ID, display_name, mode)
 
                 else:
                     print("Your data will not be saved.")
 
             else:
                 def retry():
-                    global email, password, guild_ID, display_name
+                    global email, password, conversation_ID, display_name, mode
+                    
                     char = input("Type 'Y/y' or 'N/n': ").lower()
                 
                     if char == 'y':
@@ -131,24 +128,27 @@ def main() -> None:
 
                         email = data_json["email"]
                         password = data_json["password"]
-                        guild_ID = data_json["guild_ID"]
+                        conversation_ID = data_json["conversation_ID"]
                         display_name = data_json["display_name"]
+                        mode = data_json["mode"]
                 
                     elif char == 'n':
                         print("Your encrypted data will not be used.")
+
+                        mode = inputs.get_mode()
 
                         email = inputs.get_email()
 
                         password = inputs.get_password()
 
-                        guild_ID = inputs.get_guild_ID()
+                        conversation_ID = inputs.get_conversation_ID()
 
                         display_name = inputs.get_display_name()
 
                         should_save = data.should_save()
 
                         if should_save:
-                            data.save_data_with_encryption(email, password, guild_ID, display_name)
+                            data.save_data_with_encryption(email, password, conversation_ID, display_name, mode)
 
                         else:
                             print("Your data will not be saved.")
@@ -190,18 +190,26 @@ def main() -> None:
             auth.get_auth_login(driver)
 
         url_at_me = url.is_url_at_me(driver)
+        url_quest_home = None
 
-        if not url_at_me:
+        if url_at_me:
+            pass
+
+        elif not url_at_me:
             url_quest_home = url.is_url_quest_home(driver)
 
-        if not url_quest_home:
+        elif not url_quest_home:
             print("Could not go to the homepage.")
 
             d.quit_driver()
 
             stop.stop()
 
-        guild.get_guild(driver, guild_ID)
+        if mode.lower() == "guild":
+            channel.get_guild(driver, conversation_ID)
+
+        elif mode.lower() == "dm":
+            channel.get_dm_or_group_dm(driver, conversation_ID)
 
         combobox_element = combobox.get_combobox(driver)
 
@@ -211,7 +219,11 @@ def main() -> None:
 
         filter.filter_displayname_listbox(driver)
 
-        messages.delete_messages(driver, actions)
+        if mode.lower() == "guild":
+            messages.delete_messages_in_guild(driver, actions)
+
+        elif mode.lower() == "dm" or "group dm":
+            messages.delete_messages_in_dm_or_group_dm(driver, actions)
 
         sleep(60)
 
@@ -220,7 +232,7 @@ def main() -> None:
     except Exception as e:
         print("CRITICAL ERROR: SOMETHING WENT WRONG!")
 
-        # print(e)
+        print(e)
 
         d.quit_driver()
 
